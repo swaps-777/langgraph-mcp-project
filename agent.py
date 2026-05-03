@@ -20,6 +20,7 @@ import sys
 import asyncio
 from pathlib import Path
 
+from dotenv import load_dotenv
 from langchain_core.messages import AIMessage, ToolMessage
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langgraph.checkpoint.memory import MemorySaver
@@ -28,6 +29,8 @@ from langgraph.prebuilt import ToolNode, tools_condition
 from langchain_openai import ChatOpenAI
 
 PROJECT_ROOT = Path(__file__).parent.resolve()
+load_dotenv(PROJECT_ROOT / ".env")
+
 NOTES_SERVER = str(PROJECT_ROOT / "mcp_servers" / "notes_server.py")
 CALC_SERVER  = str(PROJECT_ROOT / "mcp_servers" / "calculator_server.py")
 
